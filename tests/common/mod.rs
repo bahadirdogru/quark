@@ -186,11 +186,6 @@ impl TestState {
         self
     }
 
-    /// The panel base URL `oidc_callback` redirects a member-quota-denied
-    /// login to (LUC-41). Defaults to `None`, matching a deployment with no
-    /// `QUARK_STRIPE_PANEL_URL` configured (the gate then falls back to its
-    /// original 402 JSON body).
-
     pub fn dns(mut self, dns: Arc<dyn Dns>) -> Self {
         self.dns = dns;
         self
