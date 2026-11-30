@@ -1,5 +1,3 @@
-**English** · [Português](ANALYTICS.PT_BR.md)
-
 # Click analytics and privacy
 
 This document explains what quark records when someone clicks a short link, and the privacy decisions behind it. If you're deciding whether to enable geo headers on your proxy, or you just want to know what data quark keeps about your visitors, this is the page.

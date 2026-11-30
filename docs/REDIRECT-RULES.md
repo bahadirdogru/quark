@@ -1,5 +1,3 @@
-**English** · [Português](REDIRECT-RULES.PT_BR.md)
-
 # Redirect rules (geo/device)
 
 Roadmap #12. A single short link can resolve to different destinations

@@ -1,5 +1,3 @@
-**English** · [Português](API.PT_BR.md)
-
 # HTTP API reference
 
 The core routes quark serves, from `src/api/router.rs` (`router_with_cors`). Two

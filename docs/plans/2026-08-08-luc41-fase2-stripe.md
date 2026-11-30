@@ -1678,7 +1678,7 @@ git commit -m "feat(ee): webhook do Stripe escreve o plano, idempotente (LUC-41)
 
 - [ ] **Step 1: escrever `docs/BILLING.md` e o twin**
 
-Cabeçalho de troca de idioma (`**English** · [Português](BILLING.PT_BR.md)` e
+Cabeçalho de troca de idioma (`**English** · [Português](BILLING.md)` e
 o espelho). Conteúdo, em prosa direta: como um Owner assina (checkout
 hospedado, moeda decidida no primeiro checkout e travada, trial de 14 dias
 sem cartão uma única vez por workspace), o que o Customer Portal resolve

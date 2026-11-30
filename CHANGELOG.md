@@ -1,5 +1,3 @@
-**English** · [Português](CHANGELOG.PT_BR.md)
-
 # Changelog
 
 All notable changes to this project are documented here. The format follows

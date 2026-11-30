@@ -1,5 +1,3 @@
-**English** · [Português](SHEETS.PT_BR.md)
-
 # Google Sheets sync
 
 quark can mirror your link catalog into a Google spreadsheet you own. In

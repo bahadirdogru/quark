@@ -1,5 +1,3 @@
-**English** · [Português](CODE_OF_CONDUCT.PT_BR.md)
-
 # Contributor Covenant Code of Conduct
 
 ## Our Pledge

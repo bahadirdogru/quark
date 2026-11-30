@@ -1,5 +1,3 @@
-**English** · [Português](LINK-HEALTH.PT_BR.md)
-
 # Broken-link monitoring
 
 quark can periodically check whether each link's destination still responds and

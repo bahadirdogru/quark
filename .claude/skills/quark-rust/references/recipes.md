@@ -153,7 +153,7 @@ Sibling invalidations for other resources: a domain mutation calls
 | Research / audit | `docs/research/` |
 
 Every user-facing doc has a `.PT_BR.md` twin, and both open with the
-language-switch line (`**English** · [Português](X.PT_BR.md)`). Prose follows the
+language-switch line (`**English** · [Português](X.md)`). Prose follows the
 avoid-ai-writing rules: no em-dashes, plain direct technical English, natural
 pt-BR on the twin.
 

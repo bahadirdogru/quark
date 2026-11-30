@@ -1,5 +1,3 @@
-**English** · [Português](API-TOKENS.PT_BR.md)
-
 # API tokens
 
 Beyond the single `QUARK_ADMIN_TOKEN`, quark supports named API tokens with

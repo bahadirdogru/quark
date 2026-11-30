@@ -1,5 +1,3 @@
-**English** · [Português](EDGE.PT_BR.md)
-
 # Edge / CDN and redirect caching
 
 ## Why edge would help

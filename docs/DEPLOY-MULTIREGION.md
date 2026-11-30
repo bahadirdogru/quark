@@ -1,5 +1,3 @@
-**English** · [Português](DEPLOY-MULTIREGION.PT_BR.md)
-
 # Multi-region deployment (near-user redirects, no VPN)
 
 This guide runs quark in several regions so the redirect answers near the user,

@@ -1,5 +1,3 @@
-**English** · [Português](PRIVACY.PT_BR.md)
-
 # Privacy
 
 This document describes, precisely, what quark captures about a visitor who

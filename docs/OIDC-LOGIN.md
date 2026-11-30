@@ -1,5 +1,3 @@
-**English** · [Português](OIDC-LOGIN.PT_BR.md)
-
 # Login with your identity provider (OIDC)
 
 By default the panel is opened with the shared `QUARK_ADMIN_TOKEN`. You can also

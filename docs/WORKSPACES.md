@@ -1,5 +1,3 @@
-**English** · [Português](WORKSPACES.PT_BR.md)
-
 # Workspaces
 
 A workspace is a tenant: its own links, click data, analytics, webhooks,

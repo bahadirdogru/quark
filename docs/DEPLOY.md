@@ -1,5 +1,3 @@
-**English** · [Português](DEPLOY.PT_BR.md)
-
 # Deploying quark on Coolify
 
 quark is a single binary. This repository ships a multi-stage `Dockerfile` that

@@ -1,5 +1,3 @@
-**English** · [Português](CONVERSION-FORWARDING.PT_BR.md)
-
 # Conversion forwarding (roadmap #14)
 
 ## What it does

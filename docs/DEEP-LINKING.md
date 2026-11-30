@@ -1,5 +1,3 @@
-**English** · [Português](DEEP-LINKING.PT_BR.md)
-
 # Deep linking: hosting the app-association files
 
 For a short link to open a native mobile app instead of the browser, the domain

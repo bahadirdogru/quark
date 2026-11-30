@@ -1,5 +1,3 @@
-**English** · [Português](README.PT_BR.md)
-
 > **Fork note (bhdr, `main` branch).** This fork removes the Enterprise Edition
 > (`src/ee/`, `web/src/ee/`, the `ee` cargo feature, the license/edition and
 > plan-entitlement seams). What remains is the AGPL-3.0-only core. Fork-only

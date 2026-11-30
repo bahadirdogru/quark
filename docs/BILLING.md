@@ -1,5 +1,3 @@
-**English** · [Português](BILLING.PT_BR.md)
-
 # Billing
 
 quark Cloud charges through Stripe. This page covers what an Owner sees and

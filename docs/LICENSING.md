@@ -1,5 +1,3 @@
-**English** · [Português](LICENSING.PT_BR.md)
-
 # Licensing: Community and Enterprise
 
 quark is open core. The core is free software under the AGPL. A small,

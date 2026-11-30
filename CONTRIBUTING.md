@@ -1,5 +1,3 @@
-**English** · [Português](CONTRIBUTING.PT_BR.md)
-
 # Contributing to quark
 
 Thanks for your interest. quark is open source under the **GNU AGPLv3** (see
@@ -89,15 +87,12 @@ need them.
 
 Two rules that are easy to miss and that we will ask for in review:
 
-1. **Every user-facing doc has a `.PT_BR.md` twin.** `docs/WEBHOOKS.md` and
-   `docs/WEBHOOKS.PT_BR.md`. Both start with the language switch header:
-   `**English** · [Português](X.PT_BR.md)` and the mirror on the twin. A doc PR
-   in one language only is incomplete.
+1. **Docs are English only** in this fork (bhdr).
 2. **Every new panel string goes in both `web/src/i18n/en.ts` and
-   `web/src/i18n/pt-BR.ts`.** No hardcoded strings in components.
+   `web/src/i18n/tr.ts`** (Turkish). No hardcoded strings in components.
 
-Prose style: plain direct technical English, no em dashes, natural pt-BR on the
-twin. Do not translate literally, write it as the language would.
+Prose style: plain direct technical English, no em dashes. Turkish panel strings
+are written as natural Turkish, not translated literally.
 
 ## New dependencies
 
@@ -112,9 +107,7 @@ library or an existing dependency cannot, and what it costs in binary size. For
 - Commits: [Conventional Commits](https://www.conventionalcommits.org/) with a
   scope, `feat(web):`, `fix(api):`, `docs:`, `chore:`. **Write commit messages
   in English.** Older history is in Portuguese; it stays as is.
-- Update `CHANGELOG.md` **and** `CHANGELOG.PT_BR.md` under `## [Unreleased]` in
-  the same PR, not later. Same bilingual-twin rule as every other user-facing
-  doc. Your entry is what ships in the release notes, so write it for a reader
+- Update `CHANGELOG.md` under `## [Unreleased]` in the same PR, not later. Your entry is what ships in the release notes, so write it for a reader
   who was not in the pull request.
 - Fork the repo and open the PR against `main`.
 

@@ -1,5 +1,3 @@
-**English** · [Português](DEVELOPMENT.PT_BR.md)
-
 # Development
 
 How to build, run, and test quark locally. The backend is Rust (axum + tokio);

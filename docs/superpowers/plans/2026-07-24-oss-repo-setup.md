@@ -12,7 +12,7 @@
 
 - **Worktree:** todo trabalho de arquivo acontece em `C:/Users/L-SALDANHA/pessoal/quark-oss-setup`. Nunca tocar em `C:/Users/L-SALDANHA/pessoal/quark`, que é a árvore de trabalho do dono.
 - **Cargo:** o `cargo` não está no PATH. Usar `~/.cargo/bin/cargo.exe`.
-- **Bilinguismo:** todo arquivo novo voltado ao usuário ou contribuidor tem gêmeo `X.PT_BR.md`. O arquivo em inglês começa com `**English** · [Português](X.PT_BR.md)` e o gêmeo com `[English](X.md) · **Português**`.
+- **Bilinguismo:** todo arquivo novo voltado ao usuário ou contribuidor tem gêmeo `X.PT_BR.md`. O arquivo em inglês começa com `**English** · [Português](X.md)` e o gêmeo com `[English](X.md) · **Português**`.
 - **Prosa:** sem travessão em (—), inglês técnico direto, pt-BR natural. Regra `avoid-ai-writing` do `CLAUDE.md`.
 - **Conteúdo verbatim:** o conteúdo literal de cada arquivo está em `docs/research/2026-07-24-oss-readiness.md`, referenciado por número de seção em cada tarefa. Ler a seção antes de escrever o arquivo. Onde este plano diverge da pesquisa, **este plano vence** (as divergências estão marcadas).
 - **Pinagem:** todo `uses:` em workflow fica pinado por SHA de 40 caracteres, com comentário `# vX.Y.Z` na mesma linha. Resolver os SHAs no dia com o laço do comando 10 da seção 5 da pesquisa. Nunca copiar SHA do documento de pesquisa sem resolver.

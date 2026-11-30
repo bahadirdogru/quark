@@ -1,5 +1,3 @@
-**English** · [Português](LINK-PASSWORD.PT_BR.md)
-
 # Password-protected links
 
 A link can be protected with a password. A visitor who opens it sees a small

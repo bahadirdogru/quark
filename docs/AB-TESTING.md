@@ -1,5 +1,3 @@
-**English** · [Português](AB-TESTING.PT_BR.md)
-
 # A/B testing (rotating destinations)
 
 A single short code can split traffic across multiple destinations by weight,

@@ -73,11 +73,10 @@ with opt-in production backends (Postgres, Valkey/Redis, ClickHouse).
 
 ### Documentation Format
 - Project docs live in `docs/` as Markdown files.
-- Each user-facing feature has an English doc plus a `.PT_BR.md` twin
-  (e.g. `docs/WEBHOOKS.md` and `docs/WEBHOOKS.PT_BR.md`). Both start with the
-  language-switch header line: `**English** · [Português](X.PT_BR.md)` (and the
-  mirror on the PT_BR file).
+- Docs are English only in this fork (bhdr); the Portuguese twins were removed.
+- Panel strings live in `web/src/i18n/en.ts` and `web/src/i18n/tr.ts` (Turkish);
+  both must have the same keys.
 - Design specs go in `docs/specs/`, implementation plans in `docs/plans/`,
   research and audits in `docs/research/`.
 - Prose follows the avoid-ai-writing rules: no em-dashes, plain direct
-  technical English (and natural pt-BR on the PT_BR twin).
+  technical English.

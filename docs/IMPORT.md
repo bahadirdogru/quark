@@ -1,5 +1,3 @@
-**English** · [Português](IMPORT.PT_BR.md)
-
 # Importing links (migration from another shortener)
 
 `POST /admin/import` bulk-creates links from a CSV or JSON file. It exists

@@ -1,5 +1,3 @@
-**English** · [Português](ARCHITECTURE.PT_BR.md)
-
 # Architecture
 
 This document explains how quark works to someone who has never seen the code. It assumes no prior context beyond "it's a URL shortener." For the design rationale and decision log, see [`docs/specs/2026-07-12-quark-design.md`](specs/2026-07-12-quark-design.md); for the pitch and benchmark numbers, see the [README](../README.md). For the full HTTP surface see [API](API.md), for every setting see [CONFIGURATION](CONFIGURATION.md), and for the multi-node story see [SCALING](SCALING.md).

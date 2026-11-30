@@ -1,5 +1,3 @@
-**English** · [Português](PLANS.PT_BR.md)
-
 # Plans and entitlement
 
 quark Cloud gates a small number of features and quotas by plan. This is an

@@ -1,5 +1,3 @@
-**English** · [Português](WEBHOOKS.PT_BR.md)
-
 # Webhooks
 
 A single-operator quark instance can push signed HTTP events to an external

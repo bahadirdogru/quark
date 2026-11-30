@@ -1,5 +1,3 @@
-**English** · [Português](SCALING.PT_BR.md)
-
 # Horizontal scaling in quark
 
 quark scales horizontally by sharing storage across replicas. There are three

@@ -1,5 +1,3 @@
-**English** · [Português](ROADMAP.PT_BR.md)
-
 # quark roadmap
 
 ## Current state

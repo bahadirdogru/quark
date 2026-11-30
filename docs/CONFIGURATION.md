@@ -1,5 +1,3 @@
-**English** · [Português](CONFIGURATION.PT_BR.md)
-
 # Configuration reference
 
 Every quark setting is an environment variable read once at startup. There is

@@ -1536,7 +1536,7 @@ Esperado: PASSA.
 - [ ] **Step 5: documentar**
 
 Crie `docs/PLANS.md` com o cabeçalho de troca de idioma
-(`**English** · [Português](PLANS.PT_BR.md)`) e o espelho em
+(`**English** · [Português](PLANS.md)`) e o espelho em
 `docs/PLANS.PT_BR.md`. Conteúdo: a grade de limites, quais features cada plano
 libera, o comportamento de `402`, o fato de a edição Community não aplicar
 limite nenhum, e como o operador troca o plano de um tenant. Diga

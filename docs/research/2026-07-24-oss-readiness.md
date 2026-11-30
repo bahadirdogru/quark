@@ -179,8 +179,6 @@ Entrega: quem chega no repo entende o produto em 20 segundos.
 ### 4.1 `SECURITY.md`
 
 ```markdown
-**English** · [Português](SECURITY.PT_BR.md)
-
 # Security Policy
 
 ## Reporting a vulnerability
@@ -400,7 +398,7 @@ https://github.com/contact/report-abuse
 ```
 
 E na primeira linha de cada arquivo, o header de troca de idioma:
-`**English** · [Português](CODE_OF_CONDUCT.PT_BR.md)` e `[English](CODE_OF_CONDUCT.md) · **Português**`.
+`**English** · [Português](CODE_OF_CONDUCT.md)` e `[English](CODE_OF_CONDUCT.md) · **Português**`.
 
 No `CODE_OF_CONDUCT.PT_BR.md`, o parágrafo equivalente:
 
@@ -708,8 +706,6 @@ on when upgrading. Write "none" if there are none. -->
 ### 4.9 `CONTRIBUTING.md` (reescrito)
 
 ```markdown
-**English** · [Português](CONTRIBUTING.PT_BR.md)
-
 # Contributing to quark
 
 Thanks for your interest. quark is open source under the **GNU AGPLv3** (see
@@ -791,7 +787,7 @@ Two rules that are easy to miss and that we will ask for in review:
 
 1. **Every user-facing doc has a `.PT_BR.md` twin.** `docs/WEBHOOKS.md` and
    `docs/WEBHOOKS.PT_BR.md`. Both start with the language switch header:
-   `**English** · [Português](X.PT_BR.md)` and the mirror on the twin. A doc PR
+   `**English** · [Português](X.md)` and the mirror on the twin. A doc PR
    in one language only is incomplete.
 2. **Every new panel string goes in both `web/src/i18n/en.ts` and
    `web/src/i18n/pt-BR.ts`.** No hardcoded strings in components.
@@ -870,12 +866,12 @@ Obrigado pelo interesse. O quark é open source sob a **GNU AGPLv3** (veja
 [`LICENSE`](LICENSE)). Contribuições de código, documentação, testes e relatos
 de bug são bem-vindas.
 
-Ao participar você concorda com o [Código de Conduta](CODE_OF_CONDUCT.PT_BR.md).
+Ao participar você concorda com o [Código de Conduta](CODE_OF_CONDUCT.md).
 
 ## Contributor License Agreement (obrigatório)
 
 Antes do seu pull request ser mergeado, você precisa aceitar o
-[Contributor License Agreement](CLA.PT_BR.md). É uma **concessão de licença, não
+[Contributor License Agreement](CLA.md). É uma **concessão de licença, não
 uma transferência de copyright**: **você continua dono das suas contribuições**.
 Você concede ao mantenedor uma licença ampla (incluindo o direito de
 relicenciar) para que o quark possa ser oferecido sob a AGPL e, separadamente,
@@ -893,7 +889,7 @@ aceite uma vez e vale para todos os PRs seguintes.
 - **Bugs** vão no [formulário de bug](https://github.com/lucasolopes/quark/issues/new?template=bug.yml),
   com reprodução contra uma instância limpa.
 - **Problemas de segurança** nunca em público. Veja
-  [SECURITY.PT_BR.md](SECURITY.PT_BR.md).
+  [SECURITY.PT_BR.md](SECURITY.md).
 - **Pegar uma tarefa**: issues com label `good first issue` e `help wanted`
   estão livres. Comente na issue antes, para duas pessoas não escreverem o mesmo
   patch.
@@ -902,7 +898,7 @@ aceite uma vez e vale para todos os PRs seguintes.
 
 Pré-requisitos: toolchain estável do Rust (via [rustup](https://rustup.rs)) e
 Node 20+ para o painel. O detalhe está em
-[docs/DEVELOPMENT.PT_BR.md](docs/DEVELOPMENT.PT_BR.md); aqui fica só o mínimo
+[docs/DEVELOPMENT.PT_BR.md](docs/DEVELOPMENT.md); aqui fica só o mínimo
 para o primeiro PR.
 
 Backend:
@@ -947,7 +943,7 @@ Duas regras fáceis de esquecer e que serão pedidas no review:
 
 1. **Toda doc voltada ao usuário tem um gêmeo `.PT_BR.md`.** `docs/WEBHOOKS.md`
    e `docs/WEBHOOKS.PT_BR.md`. Os dois começam com o header de troca de idioma:
-   `**English** · [Português](X.PT_BR.md)` e o espelho no gêmeo. Um PR de doc em
+   `**English** · [Português](X.md)` e o espelho no gêmeo. Um PR de doc em
    um idioma só está incompleto.
 2. **Toda string nova do painel entra em `web/src/i18n/en.ts` e em
    `web/src/i18n/pt-BR.ts`.** Nada de string fixa no componente.
@@ -1001,11 +997,11 @@ Para você não perder tempo:
 
 O quark tem um mantenedor só, @lucasolopes, que dá a palavra final sobre escopo,
 design e o que entra. A direção é pública em
-[docs/ROADMAP.PT_BR.md](docs/ROADMAP.PT_BR.md), e os specs de design entram em
+[docs/ROADMAP.PT_BR.md](docs/ROADMAP.md), e os specs de design entram em
 `docs/specs/` antes do código, então dá para discordar de uma decisão enquanto
 mudá-la ainda é barato.
 
-O [CLA](CLA.PT_BR.md) permite que o projeto seja oferecido sob a AGPL e,
+O [CLA](CLA.md) permite que o projeto seja oferecido sob a AGPL e,
 separadamente, sob licença comercial. É uma escolha deliberada, não um passo
 para fechar o código: a edição AGPL é o projeto, não uma amostra. Se algum dia
 fizer sentido um modelo de governança com mais de um mantenedor, ele será
@@ -1013,12 +1009,12 @@ escrito aqui primeiro.
 
 ## Onde estão as coisas
 
-- [`docs/ARCHITECTURE.PT_BR.md`](docs/ARCHITECTURE.PT_BR.md): como as peças se
+- [`docs/ARCHITECTURE.PT_BR.md`](docs/ARCHITECTURE.md): como as peças se
   encaixam.
-- [`docs/DEVELOPMENT.PT_BR.md`](docs/DEVELOPMENT.PT_BR.md): o guia completo de
+- [`docs/DEVELOPMENT.PT_BR.md`](docs/DEVELOPMENT.md): o guia completo de
   desenvolvimento.
-- [`docs/ROADMAP.PT_BR.md`](docs/ROADMAP.PT_BR.md): direção e próximos passos.
-- [`docs/SCALING.PT_BR.md`](docs/SCALING.PT_BR.md): formatos de deploy e seus
+- [`docs/ROADMAP.PT_BR.md`](docs/ROADMAP.md): direção e próximos passos.
+- [`docs/SCALING.PT_BR.md`](docs/SCALING.md): formatos de deploy e seus
   limites.
 ```
 
@@ -1512,8 +1508,6 @@ fly.toml*
 ### 4.18 `CHANGELOG.md`
 
 ```markdown
-**English** · [Português](CHANGELOG.PT_BR.md)
-
 # Changelog
 
 All notable changes to this project are documented here. The format follows
@@ -1883,7 +1877,7 @@ jobs:
           gh attestation verify oci://ghcr.io/lucasolopes/quark:$VERSION --repo lucasolopes/quark
           \`\`\`
 
-          Português: [CHANGELOG.PT_BR.md](https://github.com/lucasolopes/quark/blob/$GITHUB_REF_NAME/CHANGELOG.PT_BR.md)
+          Português: [CHANGELOG.PT_BR.md](https://github.com/lucasolopes/quark/blob/$GITHUB_REF_NAME/CHANGELOG.md)
           EOF
 
       - name: Create the GitHub Release

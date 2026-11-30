@@ -1,5 +1,3 @@
-**English** · [Português](SECURITY.PT_BR.md)
-
 # Security Policy
 
 ## Reporting a vulnerability
