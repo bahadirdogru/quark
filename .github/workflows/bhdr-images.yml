@@ -1,14 +1,14 @@
-# Imagens do fork bahadirdogru/quark (dal `damla`): API e painel estático,
+# Imagens do fork bahadirdogru/quark (dal `main`): API e painel estático,
 # linux/amd64 + linux/arm64, publicadas no GHCR do próprio fork.
 # Sem a edição Enterprise: `src/ee/` e `web/src/ee/` foram removidos neste fork.
 # Cada arquitetura compila no seu runner nativo (sem QEMU); o job `manifest`
 # junta as duas numa imagem multi-arch.
-name: damla-images
+name: bhdr-images
 
 on:
   push:
-    branches: [damla]
-    tags: ["damla-v*"]
+    branches: [main]
+    tags: ["bhdr-v*"]
   workflow_dispatch:
 
 permissions:
@@ -79,7 +79,7 @@ jobs:
           short="${SHA:0:12}"
           tags=(-t "$IMG:sha-$short")
           if [ "$REF_TYPE" = tag ]; then tags+=(-t "$IMG:$REF_NAME"); fi
-          if [ "$REF_TYPE" = branch ] && [ "$REF_NAME" = damla ]; then tags+=(-t "$IMG:damla"); fi
+          if [ "$REF_TYPE" = branch ] && [ "$REF_NAME" = main ]; then tags+=(-t "$IMG:bhdr"); fi
           docker buildx imagetools create "${tags[@]}" \
             "$IMG:sha-$SHA-amd64" "$IMG:sha-$SHA-arm64"
           docker buildx imagetools inspect "$IMG:sha-$short"

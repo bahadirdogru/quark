@@ -1,10 +1,10 @@
 **English** · [Português](README.PT_BR.md)
 
-> **Fork note (`damla` branch).** This fork removes the Enterprise Edition
+> **Fork note (bhdr, `main` branch).** This fork removes the Enterprise Edition
 > (`src/ee/`, `web/src/ee/`, the `ee` cargo feature, the license/edition and
 > plan-entitlement seams). What remains is the AGPL-3.0-only core. Fork-only
 > additions: `QUARK_FORWARD_QUERY`, `QUARK_NOT_FOUND_URL` (also proposed
-> upstream), a static panel image (`web/Dockerfile`) and the `damla-images`
+> upstream), a static panel image (`web/Dockerfile`) and the `bhdr-images`
 > workflow publishing `ghcr.io/bahadirdogru/quark` and `quark-panel`.
 
 
