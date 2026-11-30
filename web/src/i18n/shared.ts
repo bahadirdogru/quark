@@ -1,12 +1,12 @@
 import { createContext } from "react";
 import { en, type Messages } from "./en";
-import { ptBR } from "./pt-BR";
+import { tr } from "./tr";
 
-export type Locale = "en" | "pt-BR";
+export type Locale = "en" | "tr";
 
 export const STORAGE_KEY = "quark.lang";
 
-export const MESSAGES: Record<Locale, Messages> = { en, "pt-BR": ptBR };
+export const MESSAGES: Record<Locale, Messages> = { en, tr };
 
 /** Union of every dotted path that leads to a string leaf in `Messages` (e.g. "links.heading"). */
 type Paths<T> = T extends string
@@ -37,9 +37,9 @@ export function interpolate(template: string, params?: Params): string {
 export function resolveDefaultLocale(): Locale {
   if (typeof localStorage !== "undefined") {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "en" || stored === "pt-BR") return stored;
+    if (stored === "en" || stored === "tr") return stored;
   }
-  if (typeof navigator !== "undefined" && navigator.language.startsWith("pt")) return "pt-BR";
+  if (typeof navigator !== "undefined" && navigator.language.toLowerCase().startsWith("tr")) return "tr";
   return "en";
 }
 

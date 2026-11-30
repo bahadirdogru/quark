@@ -5,7 +5,7 @@ interface LanguageSwitcherProps {
   className?: string;
 }
 
-/** EN / PT-BR toggle, persisted via `useLocale` (localStorage key `quark.lang`). */
+/** English / Türkçe toggle, persisted via `useLocale` (localStorage key `quark.lang`). */
 export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const { locale, setLocale } = useLocale();
   const t = useT();
@@ -21,18 +21,18 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
           locale === "en" ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground",
         )}
       >
-        EN
+        English
       </button>
       <button
         type="button"
-        onClick={() => setLocale("pt-BR")}
-        aria-pressed={locale === "pt-BR"}
+        onClick={() => setLocale("tr")}
+        aria-pressed={locale === "tr"}
         className={cn(
           "rounded-md px-2 py-1 text-xs font-semibold transition-colors",
-          locale === "pt-BR" ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground",
+          locale === "tr" ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:text-foreground",
         )}
       >
-        PT
+        Türkçe
       </button>
     </div>
   );

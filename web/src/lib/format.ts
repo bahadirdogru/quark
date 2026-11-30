@@ -7,16 +7,13 @@
  * Formatting follows the active UI locale (read from the same store the i18n
  * provider persists to). The provider writes the choice synchronously before
  * re-rendering consumers, so a render after a locale switch picks up the new
- * locale here too. Falls back to pt-BR when unset.
+ * locale here too. When nothing is stored it uses the same detection as the
+ * provider (`resolveDefaultLocale`). The UI locale "tr" maps to the "tr-TR" tag.
  */
-import { STORAGE_KEY } from "@/i18n/shared";
+import { resolveDefaultLocale } from "@/i18n/shared";
 
 function activeLocale(): string {
-  if (typeof localStorage !== "undefined") {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "en" || stored === "pt-BR") return stored;
-  }
-  return "pt-BR";
+  return resolveDefaultLocale() === "tr" ? "tr-TR" : "en";
 }
 
 /** Short date (day/month/year) in the active locale. `formatDate(0)` -> "—". */

@@ -15,11 +15,11 @@ describe("countryOptions", () => {
 
   it("localizes the country name (Intl.DisplayNames)", () => {
     const en = countryOptions("en").find((o) => o.value === "BR");
-    const pt = countryOptions("pt-BR").find((o) => o.value === "BR");
+    const tr = countryOptions("tr").find((o) => o.value === "BR");
     // Names differ by locale when Intl data is present; if not, both fall back
     // to the bare code, so at minimum the code is always present.
     expect(en?.label).toMatch(/BR/);
-    expect(pt?.label).toMatch(/BR/);
+    expect(tr?.label).toMatch(/BR/);
   });
 
   it("sorts options by their localized label", () => {

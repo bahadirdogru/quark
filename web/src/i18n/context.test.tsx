@@ -8,8 +8,8 @@ describe("I18nProvider — <html lang> sync", () => {
     expect(document.documentElement.lang).toBe("en");
   });
 
-  it("uses the pt-BR tag when the locale is Portuguese", () => {
-    render(<I18nProvider locale="pt-BR">child</I18nProvider>);
-    expect(document.documentElement.lang).toBe("pt-BR");
+  it("uses the tr tag when the locale is Turkish", () => {
+    render(<I18nProvider locale="tr">child</I18nProvider>);
+    expect(document.documentElement.lang).toBe("tr");
   });
 });
