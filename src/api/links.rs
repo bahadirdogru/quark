@@ -30,6 +30,9 @@ pub(crate) const MAX_RULES: usize = 20;
 /// canonical `Mobile`/`Desktop`/`Other` set, and runs each rule's `to`
 /// through the SAME SSRF guard as the link's main `url` (a rule
 /// destination must not smuggle an internal/self host).
+// The `Err` is the ready-made HTTP response the handler returns as is;
+// boxing it would only add an allocation on the error path.
+#[allow(clippy::result_large_err)]
 pub(crate) async fn validate_rules(
     rules: Vec<Rule>,
     headers: &HeaderMap,
@@ -297,6 +300,9 @@ pub(crate) const MAX_VARIANTS: usize = 10;
 /// count cap, `is_valid_url`, SSRF guard (`is_blocked_target`), and a minimum
 /// weight of 1. Shared by `create` and `admin_link_patch` so the two paths can
 /// never drift out of sync on SSRF coverage.
+// The `Err` is the ready-made HTTP response the handler returns as is;
+// boxing it would only add an allocation on the error path.
+#[allow(clippy::result_large_err)]
 pub(crate) async fn validate_variants(
     variants: &[Variant],
     headers: &HeaderMap,
