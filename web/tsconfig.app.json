@@ -2,8 +2,7 @@
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "paths": {
-      "@/*": ["./src/*"],
-      "@ee": ["./src/lib/ee-stub.tsx"]
+      "@/*": ["./src/*"]
     },
     "target": "es2023",
     "lib": ["ES2023", "DOM"],

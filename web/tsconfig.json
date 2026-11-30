@@ -2,8 +2,7 @@
   "files": [],
   "compilerOptions": {
     "paths": {
-      "@/*": ["./src/*"],
-      "@ee": ["./src/lib/ee-stub.tsx"]
+      "@/*": ["./src/*"]
     }
   },
   "references": [

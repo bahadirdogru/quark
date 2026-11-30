@@ -15,35 +15,14 @@ use quark::api::{AppState, DEFAULT_REAL_IP_HEADER};
 use quark::cache::Cache;
 use quark::dns::{Dns, NullDns};
 use quark::domain_router::HostRouter;
-#[cfg(feature = "ee")]
-use quark::ee::keycloak::KeycloakAdmin;
 use quark::sheets::SheetsConfig;
 use quark::slack::SlackConfig;
 use quark::store::Store;
 use quark::webhooks::delivery::WebhookDispatcher;
 
-/// Grants `DEFAULT_TENANT` a plan that unlocks every gated feature (LUC-41),
-/// by seeding the in-memory plan cache directly rather than going through
-/// `Store::set_tenant_plan` (which the LMDB backend these OSS-shaped tests
-/// build on does not support — it always returns `Unsupported`).
-///
-/// Community-only tests (built without `--features ee`) never call this: the
-/// Community `entitlement::require` is an unconditional `Ok`, so there is
-/// nothing to seed. EE-shaped admin CRUD tests that create a webhook, pixel,
-/// or Sheets connection and authenticate via the `x-admin-token` break-glass
-/// (which always resolves to `DEFAULT_TENANT`, see `admin_guard`) call this
-/// right after `build()` so the plan gate does not turn their existing `2xx`
-/// assertions into `402`.
-pub async fn grant_default_tenant_starter_plan(#[allow(unused_variables)] st: &AppState) {
-    #[cfg(feature = "ee")]
-    st.ee
-        .plans
-        .put(
-            quark::tenant::DEFAULT_TENANT,
-            quark::ee::plan::Plan::Starter,
-        )
-        .await;
-}
+/// No-op kept for the call sites in the integration tests: this fork has no
+/// plan gating (the Enterprise edition was removed), so there is nothing to seed.
+pub async fn grant_default_tenant_starter_plan(#[allow(unused_variables)] st: &AppState) {}
 
 /// A `WebhookDispatcher` for tests that don't exercise webhooks: the receiver
 /// is dropped immediately, so `emit` silently no-ops (logs and drops) rather
@@ -87,13 +66,6 @@ pub struct TestState {
     slack: Option<Arc<SlackConfig>>,
     multi_tenant: bool,
     tenant_domain_suffix: Option<String>,
-    panel_url: Option<String>,
-    #[cfg(feature = "ee")]
-    keycloak: Option<Arc<dyn KeycloakAdmin>>,
-    #[cfg(feature = "ee")]
-    keycloak_base_url: Option<String>,
-    #[cfg(feature = "ee")]
-    billing: Option<Arc<quark::ee::stripe::StripeBilling>>,
     dns: Arc<dyn Dns>,
 }
 
@@ -120,13 +92,6 @@ impl TestState {
             slack: None,
             multi_tenant: false,
             tenant_domain_suffix: None,
-            panel_url: None,
-            #[cfg(feature = "ee")]
-            keycloak: None,
-            #[cfg(feature = "ee")]
-            keycloak_base_url: None,
-            #[cfg(feature = "ee")]
-            billing: None,
             dns: Arc::new(NullDns),
         }
     }
@@ -225,28 +190,6 @@ impl TestState {
     /// login to (LUC-41). Defaults to `None`, matching a deployment with no
     /// `QUARK_STRIPE_PANEL_URL` configured (the gate then falls back to its
     /// original 402 JSON body).
-    pub fn panel_url(mut self, panel_url: Option<String>) -> Self {
-        self.panel_url = panel_url;
-        self
-    }
-
-    #[cfg(feature = "ee")]
-    pub fn keycloak(mut self, keycloak: Option<Arc<dyn KeycloakAdmin>>) -> Self {
-        self.keycloak = keycloak;
-        self
-    }
-
-    #[cfg(feature = "ee")]
-    pub fn keycloak_base_url(mut self, keycloak_base_url: Option<String>) -> Self {
-        self.keycloak_base_url = keycloak_base_url;
-        self
-    }
-
-    #[cfg(feature = "ee")]
-    pub fn billing(mut self, billing: Option<Arc<quark::ee::stripe::StripeBilling>>) -> Self {
-        self.billing = billing;
-        self
-    }
 
     pub fn dns(mut self, dns: Arc<dyn Dns>) -> Self {
         self.dns = dns;
@@ -266,7 +209,6 @@ impl TestState {
         });
         let webhooks = self.webhooks.unwrap_or_else(test_webhook_dispatcher);
         Arc::new(AppState {
-            license: Default::default(),
             cache,
             store: self.store,
             key: self.key,
@@ -290,15 +232,6 @@ impl TestState {
             host_router,
             dns: self.dns,
             tenant_domain_suffix: self.tenant_domain_suffix,
-            panel_url: self.panel_url,
-            #[cfg(feature = "ee")]
-            ee: quark::ee::EeState {
-                keycloak: self.keycloak,
-                keycloak_base_url: self.keycloak_base_url,
-                oidc_tenants: quark::oidc::TenantOidcCache::new(),
-                plans: quark::ee::plan::PlanCache::new(),
-                billing: self.billing,
-            },
         })
     }
 }

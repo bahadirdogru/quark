@@ -153,14 +153,6 @@ async fn main() -> anyhow::Result<()> {
         .ok()
         .map(|s| s.trim().trim_end_matches('.').to_ascii_lowercase())
         .filter(|s| !s.is_empty());
-    // Panel base URL (LUC-41): the core reads `QUARK_STRIPE_PANEL_URL` only to
-    // redirect a login denied by the member-quota gate back to the panel's
-    // `/login` screen. `quark::ee::stripe::StripeBilling::from_env` reads the
-    // same env var independently for its own checkout/webhook URLs.
-    let panel_url = std::env::var("QUARK_STRIPE_PANEL_URL")
-        .ok()
-        .map(|s| s.trim().trim_end_matches('/').to_string())
-        .filter(|s| !s.is_empty());
     let (store, sink) = open_backends(std::path::Path::new(&path), multi_tenant)
         .await
         .context("opening the storage backends")?;
@@ -447,16 +439,6 @@ async fn main() -> anyhow::Result<()> {
     } else {
         Arc::new(quark::dns::NullDns)
     };
-    // Enterprise boot (LUC-19): the Keycloak runtime, the provisioning
-    // backfill, and each tenant's automatic subdomain seed. All of it lives in
-    // `src/ee/`, which is not AGPL and only enters the binary with
-    // `--features ee`. One call, rather than `cfg` scattered through startup.
-    #[cfg(feature = "ee")]
-    let ee = quark::ee::boot(&store, multi_tenant, tenant_domain_suffix.as_deref()).await;
-
-    // Edicao em que este processo roda (LUC-146). Resolvido uma vez, sem rede.
-    let license = quark::api::license::LicenseStatus::resolve();
-    tracing::info!(edition = license.edition(), "license resolved");
 
     let state = Arc::new(AppState {
         cache,
@@ -479,13 +461,9 @@ async fn main() -> anyhow::Result<()> {
         sheets_api: Some(sheets_api),
         slack,
         multi_tenant,
-        license,
         host_router,
         dns,
         tenant_domain_suffix,
-        panel_url,
-        #[cfg(feature = "ee")]
-        ee,
     });
     let invalidation_sub = match std::env::var("QUARK_VALKEY_URL").ok() {
         Some(url) => {

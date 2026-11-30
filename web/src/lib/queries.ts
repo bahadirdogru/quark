@@ -32,7 +32,7 @@ export const queryClient = new QueryClient({
 });
 
 /**
- * The `GET /admin/me` query, shared by `RequireAuth` and `WorkspaceSwitcher`.
+ * The `GET /admin/me` query, shared by `RequireAuth` and `Shell`.
  * Disabled when a break-glass token is present (OSS/token login never calls it),
  * so its data is undefined in that case and the switcher/gate stay hidden.
  */

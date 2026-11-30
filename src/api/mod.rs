@@ -25,7 +25,7 @@ pub(crate) use axum::extract::{ConnectInfo, Path, Query, RawQuery, Request, Stat
 pub(crate) use axum::http::Method;
 pub(crate) use axum::http::{header, HeaderMap, StatusCode};
 pub(crate) use axum::middleware::Next;
-pub(crate) use axum::response::{IntoResponse, Redirect, Response};
+pub(crate) use axum::response::{IntoResponse, Response};
 pub(crate) use axum::routing::{get, post};
 pub(crate) use axum::{Json, Router};
 pub(crate) use base64::Engine as _;
@@ -129,24 +129,6 @@ pub struct AppState {
     /// disables the whole subdomain-auto feature (no seed on create, no boot
     /// backfill, `/admin/me` reports `null`).
     pub tenant_domain_suffix: Option<String>,
-    /// Panel base URL, from the env var `QUARK_STRIPE_PANEL_URL` (LUC-41).
-    /// Despite the name, the core reads this ONLY to redirect a login denied
-    /// by the member-quota gate (`MemberLoginDenied::Quota`) back to the
-    /// panel's `/login` screen — it is not wired to anything Enterprise here.
-    /// `EeState`/`StripeBilling` reads the same env var independently for its
-    /// own checkout/webhook/return URLs, so the two never need to agree on a
-    /// shared field.
-    pub panel_url: Option<String>,
-    /// Which edition this process is running (LUC-146). Resolved once at boot;
-    /// always `Community` in a build without the `ee` feature.
-    pub license: license::LicenseStatus,
-    /// Enterprise state (LUC-19): the Keycloak admin runtime and its base URL.
-    /// Aggregated into a single field, behind the `ee` feature, because these
-    /// are the only fields that name a type which leaves the core along with
-    /// `src/ee/`. Without this, `AppState` would not compile with the directory
-    /// absent.
-    #[cfg(feature = "ee")]
-    pub ee: crate::ee::EeState,
 }
 
 /// Break-glass admin token header, checked by `admin_guard` and allowed through
@@ -164,14 +146,7 @@ pub(crate) const HEADER_QUARK_VERSION: &str = "x-quark-version";
 /// the Community edition, which ships no realm provisioner (LUC-19). It exists
 /// so `oidc_login.rs`, which stays in the core, needs no `cfg` mid-body.
 pub(crate) fn sso_provisioning(_st: &AppState) -> bool {
-    #[cfg(feature = "ee")]
-    {
-        _st.ee.keycloak.is_some()
-    }
-    #[cfg(not(feature = "ee"))]
-    {
-        false
-    }
+    false
 }
 
 impl AppState {
@@ -184,9 +159,7 @@ impl AppState {
     }
 }
 
-pub mod entitlement;
 mod guard;
-pub mod license;
 mod links;
 mod links_admin;
 mod oidc_login;
@@ -199,13 +172,7 @@ mod webhooks_api;
 pub use guard::*;
 pub use links::*;
 pub(crate) use links_admin::*;
-// `pub`, not `pub(crate)`: `member_quota_allows_login`/`MemberLoginDenied`
-// (LUC-148) need to reach `tests/plan_it.rs`, an Enterprise integration
-// crate outside this one. Every other item in `oidc_login` stays
-// `pub(crate)` at its own declaration, so this glob does not widen them —
-// a glob re-export can only forward an item as public as the item already
-// declared itself.
-pub use oidc_login::*;
+pub(crate) use oidc_login::*;
 pub use router::*;
 pub(crate) use sheets::*;
 pub(crate) use slack::*;

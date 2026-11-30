@@ -16,15 +16,10 @@
 //! The choice is made at compile time and never varies at runtime, so a trait
 //! would buy a vtable and an `Arc` in `AppState` for no polymorphism at all.
 
-#[cfg(not(feature = "ee"))]
 use super::AppState;
-#[cfg(not(feature = "ee"))]
 use crate::oidc::{OidcRuntime, TenantOidcConfig};
-#[cfg(not(feature = "ee"))]
 use crate::tenant::TenantId;
-#[cfg(not(feature = "ee"))]
 use axum::http::HeaderMap;
-#[cfg(not(feature = "ee"))]
 use std::sync::Arc;
 
 /// Why a per-tenant IdP could not be resolved. Callers map these to status
@@ -33,7 +28,7 @@ use std::sync::Arc;
 // The Community build matches on every variant but constructs none of them:
 // its resolvers only ever return `NotFound`. The variants are still part of the
 // contract the Enterprise implementation fills, so they stay.
-#[cfg_attr(not(feature = "ee"), allow(dead_code))]
+#[allow(dead_code)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum TenantIdpError {
     /// Unknown slug, unknown tenant, or a tenant with no IdP of its own.
@@ -54,7 +49,6 @@ pub(crate) enum TenantIdpError {
 /// through response timing.
 ///
 /// Community: always `NotFound`.
-#[cfg(not(feature = "ee"))]
 pub(crate) async fn runtime_for_slug(
     _st: &AppState,
     _slug: &str,
@@ -67,13 +61,9 @@ pub(crate) async fn runtime_for_slug(
 /// the callback (the tenant comes from the signed login cookie) and by logout.
 ///
 /// Community: always `NotFound`.
-#[cfg(not(feature = "ee"))]
 pub(crate) async fn runtime_for_tenant(
     _st: &AppState,
     _tenant: TenantId,
 ) -> Result<(Arc<OidcRuntime>, TenantOidcConfig), TenantIdpError> {
     Err(TenantIdpError::NotFound)
 }
-
-#[cfg(feature = "ee")]
-pub(crate) use crate::ee::api::tenant_idp::{runtime_for_slug, runtime_for_tenant};

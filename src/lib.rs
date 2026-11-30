@@ -7,8 +7,6 @@ pub mod cluster;
 pub mod dns;
 pub mod domain;
 pub mod domain_router;
-#[cfg(feature = "ee")]
-pub mod ee;
 pub mod health;
 pub mod import;
 pub mod invalidate;

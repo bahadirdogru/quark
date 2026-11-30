@@ -141,9 +141,6 @@ pub fn router_with_cors(state: Arc<AppState>, origins: Vec<String>) -> Router {
     //
     // Has to come before `with_state`, which turns `Router<Arc<AppState>>` into
     // `Router<()>`.
-    #[cfg(feature = "ee")]
-    let app = crate::ee::api::mount(app);
-
     let app = app.with_state(state);
 
     // Apply the admin-host gate as an inner layer (runs after CORS, so a

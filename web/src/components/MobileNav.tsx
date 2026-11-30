@@ -15,7 +15,7 @@ interface MobileNavProps {
   /** The RBAC-filtered nav groups `Shell` already built for the sidebar — the single
    * source of truth; this component only renders them, it never recomputes its own copy. */
   groups: NavGroup[];
-  /** Rendered above the nav groups (logo/wordmark, WorkspaceSwitcher, in `Shell`). */
+  /** Rendered above the nav groups (logo/wordmark, in `Shell`). */
   children?: ReactNode;
   /** Rendered below the nav groups (connected line, user card, language/theme controls, in `Shell`). */
   footer?: ReactNode;

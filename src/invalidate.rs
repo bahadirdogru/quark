@@ -124,14 +124,7 @@ async fn run_once(url: &str, state: &Arc<AppState>) -> Result<(), redis::RedisEr
             Some(Invalidation::Link(id)) => state.cache.invalidate_local(id).await,
             Some(Invalidation::Host(name)) => state.host_router.invalidate_local(&name).await,
             Some(Invalidation::Plan(id)) => {
-                #[cfg(feature = "ee")]
-                {
-                    state.ee.plans.invalidate(crate::tenant::TenantId(id)).await;
-                }
-                #[cfg(not(feature = "ee"))]
-                {
-                    let _ = id;
-                }
+                let _ = id;
             }
             None => tracing::warn!(payload = %payload, "unknown invalidation message, ignored"),
         }

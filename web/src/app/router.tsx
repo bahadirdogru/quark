@@ -1,6 +1,5 @@
 import { lazy } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
-import { eePublicRoutes, eeRoutes } from "@ee";
 import { RequireAuth } from "./RequireAuth";
 import { suspended } from "./suspended";
 import { Shell } from "./Shell";
@@ -23,9 +22,6 @@ const Pixels = lazy(() => import("@/routes/Pixels").then((m) => ({ default: m.Pi
 /** Centered spinner shown while a lazily-loaded route chunk is fetched. */
 export const router = createBrowserRouter([
   { path: "/login", element: suspended(<Login />) },
-  // Public Enterprise routes (invite acceptance). Empty in Community, where
-  // `@ee` resolves to the inert stub.
-  ...eePublicRoutes,
   {
     path: "/",
     element: (
@@ -44,9 +40,6 @@ export const router = createBrowserRouter([
       { path: "tokens", element: suspended(<Tokens />) },
       { path: "pixels", element: suspended(<Pixels />) },
       { path: "analytics", element: suspended(<Analytics />) },
-      // Enterprise screens (workspaces, invites, per-tenant SSO, domains).
-      // Empty in Community.
-      ...eeRoutes,
       { path: "app-links", element: suspended(<AppLinks />) },
     ],
   },

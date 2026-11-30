@@ -3399,12 +3399,6 @@ async fn sheets_connect_binds_the_state_cookie_to_the_callers_tenant() {
         )
         .await
         .unwrap();
-    #[cfg(feature = "ee")]
-    state
-        .ee
-        .plans
-        .put(tenant, quark::ee::plan::Plan::Starter)
-        .await;
     let app = router(state);
 
     let resp = app

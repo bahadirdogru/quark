@@ -6,7 +6,6 @@ import { QuarkMark } from "@/components/brand/QuarkMark";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { MobileNav } from "@/components/MobileNav";
 import { Button } from "@/components/ui/button";
-import { WorkspaceSwitcher } from "@ee";
 import { useT } from "@/i18n";
 import { api } from "@/lib/api";
 import { clearToken } from "@/lib/auth";
@@ -208,7 +207,7 @@ export function Shell() {
     if (term) navigate(`/links?q=${encodeURIComponent(term)}`);
   }
 
-  // Logo/wordmark + WorkspaceSwitcher (cloud only): the top of the sidebar,
+  // Logo/wordmark: the top of the sidebar,
   // reused verbatim as the top of the drawer (`MobileNav`'s `children`).
   const sidebarHeader = (
     <>
@@ -218,11 +217,6 @@ export function Shell() {
           quark
         </span>
       </div>
-      {me.data?.memberships !== undefined && (
-        <div className="pb-4">
-          <WorkspaceSwitcher />
-        </div>
-      )}
     </>
   );
 
