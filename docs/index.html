@@ -1,0 +1,104 @@
+---
+layout: landing
+title: quark
+head_title: "quark: self-hosted URL shortener with computed short codes"
+description: Self-hosted URL shortener in Rust. Short codes are computed from the link id, not stored. Runs as one binary with an embedded store; Postgres, Valkey and ClickHouse are opt-in.
+---
+<section class="hero">
+  <ul class="badges">
+    <li><span class="badge badge-outline">AGPL-3.0-only</span></li>
+    <li><span class="badge badge-outline">Rust</span></li>
+    <li><span class="badge badge-outline">Fork of lucasolopes/quark</span></li>
+  </ul>
+  <h1>Short links, <span class="grad">computed, not stored</span></h1>
+  <p class="lede">quark is a self-hosted URL shortener. A short code is a keyed permutation of the link's integer id, so there are no collision checks and no index from code to id. By default it runs as a single binary with an embedded store and no external services.</p>
+  <div class="actions">
+    <a class="btn" href="{{ '/getting-started.html' | relative_url }}">Get started</a>
+    <a class="btn btn-outline" href="{{ '/API.html' | relative_url }}">HTTP API</a>
+    <a class="btn btn-ghost" href="{{ site.repo }}">Source on GitHub</a>
+  </div>
+  <div class="quickstart">
+<pre><code># QUARK_KEY is a secret decimal u64. Keep it stable once links exist.
+export QUARK_KEY=$(od -An -N8 -tu8 /dev/urandom | tr -d ' ')
+
+docker run -d --name quark -p 127.0.0.1:8080:8080 \
+  -v quark-data:/data -e QUARK_KEY="$QUARK_KEY" \
+  ghcr.io/bahadirdogru/quark:bhdr
+
+curl -X POST localhost:8080/ -H 'content-type: application/json' \
+  -d '{"url": "https://example.com/some/very/long/path"}'</code></pre>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>How it works</h2>
+    <p>One design choice: the code is a function of the id.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>Computed codes</h3>
+      <p>A Feistel network with an add-rotate-xor round function (6 rounds, arxid spec v2) maps the id to a 7-character base62 code and back. It is a bijection, so two ids never share a code.</p>
+    </div>
+    <div class="card">
+      <h3>One binary by default</h3>
+      <p>Embedded LMDB for links and analytics, an in-process cache, nothing else to run. The redirect decodes the code, checks the cache and falls back to one store read.</p>
+    </div>
+    <div class="card">
+      <h3>Opt-in backends</h3>
+      <p>Set a variable to add Postgres for shared storage, Valkey for a second cache tier, or ClickHouse for click analytics. Each is selected independently.</p>
+    </div>
+    <div class="card">
+      <h3>Aliases and expiry</h3>
+      <p>Custom aliases, a TTL or a visit limit, and an optional fallback URL for expired links. Redirects carry a TTL-aware <code>Cache-Control</code> header.</p>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>Threat model.</strong> Resistance to enumeration is a measured statistical property of a reduced-round permutation, not a cryptographic guarantee. Treat codes as hard to guess in practice, not as secrets, and give every instance its own <code>QUARK_KEY</code>. The measurements and method are described in <a href="{{ '/ARCHITECTURE.html' | relative_url }}">Architecture</a>.
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Features</h2>
+    <p>All of it is in the AGPL core.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3><a class="card-link" href="{{ '/REDIRECT-RULES.html' | relative_url }}">Redirect rules</a></h3><p>Send visitors to different destinations by country or device.</p></div>
+    <div class="card"><h3><a class="card-link" href="{{ '/AB-TESTING.html' | relative_url }}">A/B testing</a></h3><p>Weighted destination variants with per-variant click counts.</p></div>
+    <div class="card"><h3><a class="card-link" href="{{ '/LINK-PASSWORD.html' | relative_url }}">Password links</a></h3><p>An argon2id-hashed password with a built-in interstitial page.</p></div>
+    <div class="card"><h3><a class="card-link" href="{{ '/DEEP-LINKING.html' | relative_url }}">Deep linking</a></h3><p>iOS and Android app destinations and hosted app-association files.</p></div>
+    <div class="card"><h3><a class="card-link" href="{{ '/ANALYTICS.html' | relative_url }}">Click analytics</a></h3><p>Cookieless, server-side capture recorded off the redirect path.</p></div>
+    <div class="card"><h3><a class="card-link" href="{{ '/WEBHOOKS.html' | relative_url }}">Webhooks</a></h3><p>Signed events to your endpoints, plus Slack, Discord and Telegram messages.</p></div>
+    <div class="card"><h3><a class="card-link" href="{{ '/CONVERSION-FORWARDING.html' | relative_url }}">Conversion forwarding</a></h3><p>Server-side GA4 and Meta Conversions API, with no client-side pixel.</p></div>
+    <div class="card"><h3><a class="card-link" href="{{ '/API-TOKENS.html' | relative_url }}">API tokens</a></h3><p>Named tokens with scopes and an optional per-token rate limit.</p></div>
+    <div class="card"><h3><a class="card-link" href="{{ '/OIDC-LOGIN.html' | relative_url }}">OIDC login</a></h3><p>Sign in to the panel with your own identity provider.</p></div>
+    <div class="card"><h3><a class="card-link" href="{{ '/IMPORT.html' | relative_url }}">Import</a></h3><p>Bulk import CSV or JSON exports from Bitly, Kutt, YOURLS or a generic file.</p></div>
+    <div class="card"><h3><a class="card-link" href="{{ '/LINK-HEALTH.html' | relative_url }}">Link health</a></h3><p>Optional background checks that report broken destinations.</p></div>
+    <div class="card"><h3><a class="card-link" href="{{ '/SHEETS.html' | relative_url }}">Google Sheets</a></h3><p>Mirror the link catalog into a spreadsheet you own.</p></div>
+  </div>
+  <p>A web panel (React, English and Turkish) manages links, tags, folders, QR codes and statistics. It ships as a separate static image; the quark binary stays API-only.</p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>What this fork changes</h2>
+    <p>A fork of <a href="https://github.com/lucasolopes/quark">lucasolopes/quark</a>, the project written by Lucas Olopes.</p>
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>Area</th><th>In this fork</th></tr></thead>
+      <tbody>
+        <tr><td>Enterprise Edition</td><td>Removed: <code>src/ee/</code>, <code>web/src/ee/</code>, the <code>ee</code> cargo feature and the license and plan seams.</td></tr>
+        <tr><td>License</td><td>Only the AGPL-3.0-only core remains.</td></tr>
+        <tr><td>Redirect options</td><td><code>QUARK_FORWARD_QUERY</code> and <code>QUARK_NOT_FOUND_URL</code>, also proposed upstream.</td></tr>
+        <tr><td>Images</td><td><code>ghcr.io/bahadirdogru/quark</code> and <code>ghcr.io/bahadirdogru/quark-panel</code>, built for amd64 and arm64.</td></tr>
+        <tr><td>Languages</td><td>English documentation; panel in English and Turkish.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="{{ '/fork.html' | relative_url }}">Details</a>
+    <a class="btn btn-ghost" href="https://github.com/lucasolopes/quark">Upstream project</a>
+  </div>
+</section>

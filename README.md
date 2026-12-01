@@ -4,6 +4,7 @@
 > additions: `QUARK_FORWARD_QUERY`, `QUARK_NOT_FOUND_URL` (also proposed
 > upstream), a static panel image (`web/Dockerfile`) and the `bhdr-images`
 > workflow publishing `ghcr.io/bahadirdogru/quark` and `quark-panel`.
+> Documentation for this fork: <https://quark.bahadirdogru.com>.
 
 
 # quark

@@ -1,0 +1,17 @@
+/* quark-only styles. Shared styles live in theme.css (bahadirdogru.com kit). */
+
+/* Landing quick start block */
+.quickstart { width: 100%; max-width: 44rem; margin-top: 2.5rem; }
+.quickstart pre { margin: 0; text-align: left; }
+
+/* Mermaid sources are shown as text: the site loads no diagram library. */
+pre:has(> code.language-mermaid)::before {
+  content: "Diagram (Mermaid source)";
+  display: block;
+  margin-bottom: .75rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: .75rem;
+  font-weight: 500;
+}

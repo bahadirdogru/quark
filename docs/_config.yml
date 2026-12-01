@@ -1,0 +1,81 @@
+# GitHub Pages site for the bahadirdogru/quark fork (deploy from branch, folder /docs).
+# _layouts, _includes, _data/family.yml, search.json and assets/ (except
+# assets/css/site.css and assets/images/favicon.svg) are the shared
+# bahadirdogru.com kit: keep them identical across repositories.
+title: quark
+short_title: quark
+description: Self-hosted URL shortener that computes its short codes instead of storing them. Documentation for the AGPL-3.0-only fork of lucasolopes/quark.
+url: https://quark.bahadirdogru.com
+baseurl: ""
+lang: en
+key: quark
+hue: 200
+repo: https://github.com/bahadirdogru/quark
+license_name: AGPL-3.0-only
+license_url: /license.html
+copyright: '© 2026 Lucas Olopes'
+footer_note: quark is created by Lucas Olopes (<a href="https://github.com/lucasolopes/quark">lucasolopes/quark</a>). This site documents a fork maintained by Bahadır Doğru.
+docs_source: https://github.com/bahadirdogru/quark/edit/main/docs/
+extra_css:
+  - /assets/css/site.css
+nav:
+  - title: Docs
+    url: /getting-started.html
+  - title: API
+    url: /API.html
+  - title: About the fork
+    url: /fork.html
+ui:
+  search: "Search docs…  ( / )"
+  search_label: Search
+  empty: No results.
+  copy: Copy
+  copied: Copied
+  skip: Skip to content
+  menu: Menu
+  theme: Toggle theme
+  projects: Projects
+  main_nav: Main
+  toc: On this page
+  edit: Edit on GitHub
+  pager: Pagination
+  prev: Previous
+  next: Next
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# Upstream Markdown files are published as they are: no front matter needed,
+# the layout comes from defaults and .md links are rewritten to page URLs.
+optional_front_matter:
+  remove_originals: true
+relative_links:
+  enabled: true
+titles_from_headings:
+  enabled: true
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: docs
+
+# Internal documents (plans, specs, research, decisions, runbooks) and pages
+# about the upstream Enterprise Edition, which this fork does not contain.
+exclude:
+  - plans/
+  - specs/
+  - research/
+  - superpowers/
+  - "DECISAO-*.md"
+  - "RUNBOOK-*.md"
+  - DOC-AUDIT-SUMMARY.md
+  - ROADMAP.md
+  - BILLING.md
+  - PLANS.md
+  - WORKSPACES.md
+  - LICENSING.md
+  - "*.PT_BR.md"
+  - assets/panel-en.png
+  - assets/panel-pt.png

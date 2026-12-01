@@ -1,0 +1,60 @@
+- title: Start
+  items:
+    - title: Getting started
+      url: /getting-started.html
+    - title: About this fork
+      url: /fork.html
+    - title: Configuration
+      url: /CONFIGURATION.html
+- title: Links and redirects
+  items:
+    - title: HTTP API
+      url: /API.html
+    - title: Redirect rules
+      url: /REDIRECT-RULES.html
+    - title: A/B testing
+      url: /AB-TESTING.html
+    - title: Password-protected links
+      url: /LINK-PASSWORD.html
+    - title: Deep linking
+      url: /DEEP-LINKING.html
+    - title: Importing links
+      url: /IMPORT.html
+    - title: Broken-link monitoring
+      url: /LINK-HEALTH.html
+- title: Access and integrations
+  items:
+    - title: API tokens
+      url: /API-TOKENS.html
+    - title: OIDC login
+      url: /OIDC-LOGIN.html
+    - title: Webhooks
+      url: /WEBHOOKS.html
+    - title: Google Sheets sync
+      url: /SHEETS.html
+    - title: Conversion forwarding
+      url: /CONVERSION-FORWARDING.html
+- title: Analytics and privacy
+  items:
+    - title: Click analytics
+      url: /ANALYTICS.html
+    - title: Privacy
+      url: /PRIVACY.html
+- title: Deploy and scale
+  items:
+    - title: Deploy on Coolify
+      url: /DEPLOY.html
+    - title: Edge and CDN caching
+      url: /EDGE.html
+    - title: Horizontal scaling
+      url: /SCALING.html
+    - title: Multi-region
+      url: /DEPLOY-MULTIREGION.html
+- title: Project
+  items:
+    - title: Architecture
+      url: /ARCHITECTURE.html
+    - title: Development
+      url: /DEVELOPMENT.html
+    - title: License
+      url: /license.html

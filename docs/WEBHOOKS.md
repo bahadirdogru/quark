@@ -436,6 +436,8 @@ the other `/admin/links/:code` endpoints.
 
 Build a flow that reacts to `link.threshold_reached`:
 
+<!-- {% raw %} -->
+
 1. **Webhook** node (trigger): method `POST`, copy its Test/Production URL, and
    register it as a subscription that includes the event:
 
@@ -454,6 +456,8 @@ Build a flow that reacts to `link.threshold_reached`:
    Link {{ $json.body.data.code }} hit {{ $json.body.data.count }} clicks
    in {{ $json.body.data.window_secs }}s.
    ```
+
+<!-- {% endraw %} -->
 
 To verify the signature inside n8n, add a **Code** node before the action and
 port the [Node.js snippet](#nodejs) above, reading `webhook-id`,
