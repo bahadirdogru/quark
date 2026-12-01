@@ -18,11 +18,9 @@ of their respective owners.
 ## No Enterprise Edition here
 
 Upstream also has an Enterprise Edition in `src/ee/` and `web/src/ee/` under a
-separate license. The fork removed both directories, so nothing in it is covered
-by that license.
-
-The introduction of the `LICENSE` file is kept as upstream wrote it and still
-mentions an exception for those two directories. They do not exist in this fork.
+separate license. The fork removed both directories, the `ee` cargo feature and
+the license and entitlement code, so nothing in it is covered by that license.
+See [what was removed](fork.md#what-was-removed).
 
 ## What the AGPL asks of you
 

@@ -325,11 +325,10 @@ Contributions are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md). PRs require
 
 ## License
 
-quark's core is **AGPL-3.0-only**; see [`LICENSE`](LICENSE). Copyright © 2026 Lucas Olopes.
+This fork is **AGPL-3.0-only**; see [`LICENSE`](LICENSE). Copyright © 2026 Lucas Olopes.
 
-- **Self-hosting quark for your own organization is free and unrestricted.** The whole product is here: redirects, analytics, webhooks, pixels, Sheets, Slack, API tokens, the admin panel, and OIDC sign-in.
+- **Self-hosting quark for your own organization is free and unrestricted:** redirects, analytics, webhooks, pixels, Sheets, Slack, API tokens, the admin panel, and OIDC sign-in.
 - If you run a **modified** quark as a network service for others, the AGPL requires you to publish your modifications under the same license.
-- Two directories are **not** AGPL: `src/ee/` and `web/src/ee/`, under the [quark Enterprise Edition License](src/ee/LICENSE). They hold what only matters when you operate quark as a service for *other people* (creating workspaces, invites, per-tenant identity, multiple verified domains). They are published as source-available: read and audit freely, production use needs a subscription. Deleting both leaves a complete, buildable, fully AGPL quark, and CI proves it on every push.
-- **Commercial licenses** of the core (to use it without the AGPL's copyleft obligations) are available on request.
+- Upstream's Enterprise Edition (`src/ee/`, `web/src/ee/` and the code around them) was **removed** from this fork. Nothing here is under the quark Enterprise Edition License.
 
-Full breakdown, including which build flag produces which edition: [`docs/LICENSING.md`](docs/LICENSING.md).
+The list of removed paths is in [`docs/LICENSING.md`](docs/LICENSING.md).

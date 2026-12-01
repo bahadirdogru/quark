@@ -1,5 +1,8 @@
 # Plans and entitlement
 
+> **Removed in this fork.** Plans and entitlement belong to the upstream Enterprise Edition and are not part of this fork. See [Licensing](LICENSING.md). The text below is
+> upstream documentation kept for reference.
+
 quark Cloud gates a small number of features and quotas by plan. This is an
 Enterprise concern: a self-hosted Community install never has a plan and
 never hits a limit. If you are running the AGPL build for yourself, this page

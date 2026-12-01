@@ -1,14 +1,12 @@
 quark is licensed under the GNU Affero General Public License v3.0 only,
-whose full text follows below, WITH ONE EXCEPTION:
+whose full text follows below.
 
-  The contents of the `src/ee/` and `web/src/ee/` directories are NOT covered
-  by the AGPL. They are licensed under the quark Enterprise Edition License,
-  found in `src/ee/LICENSE` and `web/src/ee/LICENSE`. Those directories are
-  published as source-available: you may read, audit, and develop against
-  them, but production use requires a valid quark Enterprise subscription.
-
-  Removing those two directories leaves a complete, buildable, fully
-  AGPL-licensed quark. See `docs/LICENSING.md`.
+This fork has removed the Enterprise Edition that the upstream project
+(https://github.com/lucasolopes/quark) distributes under a separate license:
+the `src/ee/` and `web/src/ee/` directories, including their LICENSE files,
+the `ee` cargo feature, and the license, edition and plan-entitlement code.
+Nothing under the quark Enterprise Edition License remains here. The rest of
+quark is covered by the AGPL-3.0-only. See `docs/LICENSING.md`.
 
 Copyright (C) 2026 Lucas Olopes.
 

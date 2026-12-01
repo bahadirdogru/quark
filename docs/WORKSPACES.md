@@ -1,5 +1,8 @@
 # Workspaces
 
+> **Removed in this fork.** Creating and administering workspaces, invites and custom domains belongs to the upstream Enterprise Edition and is not part of this fork. See [Licensing](LICENSING.md). The text below is
+> upstream documentation kept for reference.
+
 A workspace is a tenant: its own links, click data, analytics, webhooks,
 custom domains, invites, API tokens and login realm. Nothing crosses from one
 workspace to another, and a user can belong to several of them and switch

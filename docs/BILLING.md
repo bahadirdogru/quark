@@ -1,5 +1,8 @@
 # Billing
 
+> **Removed in this fork.** Billing belongs to the upstream Enterprise Edition and is not part of this fork. See [Licensing](LICENSING.md). The text below is
+> upstream documentation kept for reference.
+
 quark Cloud charges through Stripe. This page covers what an Owner sees and
 does; the operator side (creating products, wiring the webhook) is
 [`RUNBOOK-stripe.md`](RUNBOOK-stripe.md). For the plan grid itself (what each
