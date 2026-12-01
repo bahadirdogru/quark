@@ -3,10 +3,10 @@
 The core routes quark serves, from `src/api/router.rs` (`router_with_cors`). Two
 routes are public by default (`POST /` and `GET /:code`); the well-known files
 are always public; everything under `/admin/*` and `GET /:code/stats` is gated.
-The multi-tenant (cloud) admin routes (`/admin/tenants`, `/admin/domains`,
-`/admin/sso-domains`, `/admin/invites`, `/admin/oidc-config`, and
-`/admin/integrations/sheets`) are documented in their own feature pages, not
-here.
+The sign-in routes are covered in [OIDC-LOGIN](OIDC-LOGIN.md), and the
+connectors under `/admin/integrations` in [SHEETS](SHEETS.md) and
+[WEBHOOKS](WEBHOOKS.md). Upstream's workspace, domain and invite routes are not
+part of this fork.
 
 Timestamps (`created`, `expiry`, `ts`, `timestamp`) are unix seconds. A `code`
 is either a computed 7-character base62 string or a custom alias.

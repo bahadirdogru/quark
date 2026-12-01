@@ -3,7 +3,7 @@
 quark scales horizontally by sharing storage across replicas. There are three
 deployment shapes, with different limits: pick the one that matches what you
 need. The subsystem-by-subsystem audit behind this page, with `file:line`
-evidence, is [`docs/research/2026-07-14-scale-audit.md`](research/2026-07-14-scale-audit.md).
+evidence, is [`docs/research/2026-07-14-scale-audit.md`](https://github.com/bahadirdogru/quark/blob/main/docs/research/2026-07-14-scale-audit.md).
 
 ## The three shapes
 

@@ -75,13 +75,11 @@ never needs them. Each has a dedicated page with the full detail.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `QUARK_MULTI_TENANT` | unset / `0` (off) | Any value other than `0` turns on multi-tenant mode: FORCE row-level security, per-tenant transactions, and `Host`-based tenant resolution on the redirect path. Needs the Postgres store. Off means single-tenant, the OSS default. **Enterprise only.** Ignored by a Community build; see [LICENSING.md](LICENSING.md). |
-| `QUARK_LICENSE_KEY` | unset | Enterprise subscription key for a self-hosted Enterprise build. Read once at boot, verified offline, never sent anywhere. Unset on an Enterprise build means `unlicensed`: reads keep working and Enterprise creation is refused, and the redirect path is never affected. **Enterprise only.** Ignored by a Community build; see [LICENSING.md](LICENSING.md). |
-| `QUARK_TENANT_DOMAIN_SUFFIX` | unset (feature off) | Base suffix for the auto per-tenant subdomain, e.g. `quarkus.com.br` gives tenant `acme` the host `acme.quarkus.com.br`. Unset disables the whole subdomain-auto feature (no seed on tenant create, no boot backfill, `/admin/me` reports `null`). Cloud-only. **Enterprise only.** Ignored by a Community build; see [LICENSING.md](LICENSING.md). |
-| `QUARK_ENCRYPTION_KEY` (+ `QUARK_ENCRYPTION_KEY_OLD`) | unset (secrets stored as-is) | Base64 key that encrypts stored secrets at rest (the OIDC `client_secret` and the Sheets refresh token). Setting it triggers a boot backfill that re-encrypts any legacy plaintext. `_OLD` is a comma-separated list of retired keys still accepted for decryption during rotation. Full procedure in [RUNBOOK-secret-encryption](RUNBOOK-secret-encryption.md). |
+| `QUARK_MULTI_TENANT` | unset / `0` (off) | Any value other than `0` turns on the core's multi-tenant mode: FORCE row-level security, per-tenant transactions, and `Host`-based tenant resolution on the redirect path. Needs the Postgres store. This fork has no routes to create or administer tenants, so leave it unset. |
+| `QUARK_TENANT_DOMAIN_SUFFIX` | unset (feature off) | Base suffix for the auto per-tenant subdomain, e.g. `quarkus.com.br` gives tenant `acme` the host `acme.quarkus.com.br`. Unset disables the whole subdomain-auto feature (no seed on tenant create, no boot backfill, `/admin/me` reports `null`). Cloud-only. **Enterprise only.** Ignored by a Community build; see [LICENSING.md](https://github.com/bahadirdogru/quark/blob/main/docs/LICENSING.md). |
+| `QUARK_ENCRYPTION_KEY` (+ `QUARK_ENCRYPTION_KEY_OLD`) | unset (secrets stored as-is) | Base64 key that encrypts stored secrets at rest (the OIDC `client_secret` and the Sheets refresh token). Setting it triggers a boot backfill that re-encrypts any legacy plaintext. `_OLD` is a comma-separated list of retired keys still accepted for decryption during rotation. Full procedure in [RUNBOOK-secret-encryption](https://github.com/bahadirdogru/quark/blob/main/docs/RUNBOOK-secret-encryption.md). |
 | `QUARK_PIXEL_ANONYMIZE_IP` | unset / `0` (off) | Any value other than `0` anonymizes the client IP before it is forwarded to conversion-pixel providers. See [PRIVACY](PRIVACY.md) and [CONVERSION-FORWARDING](CONVERSION-FORWARDING.md). |
 | `QUARK_ANALYTICS_RETENTION_DAYS` | unset (keep indefinitely) | Retention window in days for stored click analytics; older rows are pruned. See [PRIVACY](PRIVACY.md). |
-| `QUARK_KEYCLOAK_BASE_URL` (+ the `QUARK_KEYCLOAK_*` family) | unset (provisioning off) | Enables per-tenant Keycloak realm provisioning: the admin client (`_ADMIN_CLIENT_ID`/`_ADMIN_CLIENT_SECRET`), realm SMTP (`_SMTP_HOST`/`_PORT`/`_USER`/`_PASSWORD`/`_FROM`/`_STARTTLS`), `_LOGIN_THEME`, and `_PANEL_URL`. `_PANEL_URL` is the public base URL of the admin panel (e.g. `https://app.example.com`): when set, it is registered as a valid redirect URI (`{panel}/*`) and set-password emails return the user to `{panel}/login` instead of Keycloak's account console. Cloud-only; the full list and setup are in [RUNBOOK-keycloak-p2e](RUNBOOK-keycloak-p2e.md). **Enterprise only.** Ignored by a Community build; see [LICENSING.md](LICENSING.md). |
 
 ## Abuse protection
 
@@ -113,6 +111,8 @@ unless noted.
 
 ## Related pages
 
+- [About this fork](fork.md#redirect-options) documents the fork's
+  `QUARK_FORWARD_QUERY` and `QUARK_NOT_FOUND_URL`.
 - [Deploy on Coolify](DEPLOY.md) shows these variables in a real deployment.
 - [Development](DEVELOPMENT.md) covers the local Docker stack and the gated
   integration tests keyed on `QUARK_TEST_*` variables.
