@@ -26,6 +26,18 @@ ignore = [
   # provider's public key (jsonwebtoken -> rsa); it never signs or decrypts
   # with an RSA private key, so the vulnerable path is unreachable.
   { id = "RUSTSEC-2023-0071", reason = "no fixed release yet; private-key timing leak, quark only does public-key verification" },
+  # crypto-bigint 0.5.5 (via jsonwebtoken -> p256/p384 -> elliptic-curve 0.13):
+  # constant-time weaknesses. The fix (>=0.7.6) needs the elliptic-curve 0.14
+  # generation, which the RustCrypto p256/p384 releases jsonwebtoken depends on
+  # do not ship yet. quark only verifies id_token signatures against the IdP's
+  # public key; no secret scalar is ever processed. Revisit when jsonwebtoken
+  # moves to a fixed RustCrypto release.
+  { id = "RUSTSEC-2026-0387", reason = "fix needs elliptic-curve 0.14 which jsonwebtoken does not use yet; quark only verifies signatures with public keys" },
+  # curve25519-dalek 4.1.3 (via jsonwebtoken -> ed25519-dalek 2.2): AVX-512
+  # backend arithmetic bug, only reachable on nightly with an explicit
+  # curve25519_dalek_backend cfg and avx512ifma hardware. quark builds on stable
+  # without that cfg. Fix (>=5.1.0) needs ed25519-dalek 3.
+  { id = "RUSTSEC-2026-0620", reason = "AVX-512 backend is nightly+cfg opt-in, never enabled in quark builds; fix needs ed25519-dalek 3" },
 ]
 
 [licenses]
