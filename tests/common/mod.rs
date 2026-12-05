@@ -218,7 +218,7 @@ impl TestState {
             forward_query: self.forward_query,
             not_found_url: self.not_found_url,
             webhooks,
-            oidc: None,
+            oidc: Default::default(),
             oidc_configured: self.oidc_configured,
             sheets: self.sheets,
             sheets_api: None,

@@ -90,7 +90,7 @@ async fn build_state(
         Arc::new(std::sync::atomic::AtomicBool::new(false)),
     ));
     Arc::new(super::AppState {
-        oidc: None,
+        oidc: Default::default(),
         sheets: None,
         sheets_api: None,
         slack: None,
