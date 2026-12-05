@@ -265,7 +265,7 @@ fn slack_dup_index(
 /// global OIDC post-login URL (the panel base); falls back to "/" for OSS.
 fn slack_return_url(st: &AppState) -> String {
     st.oidc
-        .as_ref()
+        .get()
         .map(|rt| rt.config.post_login_url.trim_end_matches('/').to_string())
         .filter(|u| !u.is_empty() && u != "/")
         .map(|u| format!("{u}/extensions/slack"))

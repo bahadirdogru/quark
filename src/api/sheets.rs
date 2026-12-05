@@ -175,7 +175,7 @@ pub(crate) async fn sheets_callback(
 /// post-login URL (the panel base). Falls back to "/" for OSS single-origin.
 fn sheets_return_url(st: &AppState) -> String {
     st.oidc
-        .as_ref()
+        .get()
         .map(|rt| rt.config.post_login_url.trim_end_matches('/').to_string())
         .filter(|u| !u.is_empty() && u != "/")
         .map(|u| format!("{u}/extensions"))

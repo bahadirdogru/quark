@@ -94,8 +94,11 @@ pub struct AppState {
     /// `302`. `None` keeps the plain `404`.
     pub not_found_url: Option<String>,
     pub webhooks: Arc<WebhookDispatcher>,
-    /// OIDC login runtime, present only when OIDC is configured AND initialized.
-    pub oidc: Option<Arc<crate::oidc::OidcRuntime>>,
+    /// OIDC login runtime, set once OIDC is configured AND initialized. Empty
+    /// while the IdP is unreachable at startup; a background task keeps
+    /// retrying and fills it once, so a restart that races the IdP does not
+    /// leave login disabled until the next restart.
+    pub oidc: std::sync::OnceLock<Arc<crate::oidc::OidcRuntime>>,
     /// Whether OIDC was configured at all (`QUARK_OIDC_ISSUER` set), independent
     /// of whether init succeeded. Gates the "public shortener" fallback so a
     /// failed IdP init on an OIDC-only deploy fails closed, not open.
