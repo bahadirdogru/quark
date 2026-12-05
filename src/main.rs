@@ -357,33 +357,37 @@ async fn main() -> anyhow::Result<()> {
         control_conn.clone(),
     );
 
-    // OIDC login (opt-in via QUARK_OIDC_ISSUER). A failed init disables login but
-    // never blocks startup: the break-glass admin token still works.
+    // OIDC login (opt-in via QUARK_OIDC_ISSUER). A failed init never blocks
+    // startup: login stays off (the break-glass admin token still works) while a
+    // background task keeps retrying discovery, so an IdP that is briefly
+    // unreachable at boot (host or Docker restart) does not disable login until
+    // the next restart.
     let oidc_config = quark::oidc::OidcConfig::from_env();
     let oidc_configured = oidc_config.is_some();
-    let oidc = match oidc_config {
+    let oidc = std::sync::OnceLock::new();
+    let mut oidc_retry = None;
+    match oidc_config {
         Some(cfg) => {
             let issuer = cfg.issuer.clone();
-            match quark::oidc::OidcRuntime::init(cfg).await {
+            match quark::oidc::OidcRuntime::init(cfg.clone()).await {
                 Ok(rt) => {
                     tracing::info!(issuer = %issuer, "oidc login enabled");
-                    Some(Arc::new(rt))
+                    let _ = oidc.set(Arc::new(rt));
                 }
                 Err(e) => {
                     tracing::warn!(
                         error = %e,
-                        "OIDC configured but init failed, login disabled and the admin token \
-                         still works"
+                        "OIDC configured but init failed, login disabled until a retry \
+                         succeeds; the admin token still works"
                     );
-                    None
+                    oidc_retry = Some(cfg);
                 }
             }
         }
         None => {
             tracing::info!("oidc login: disabled (set QUARK_OIDC_ISSUER to enable)");
-            None
         }
-    };
+    }
 
     // Google Sheets connector (opt-in via QUARK_SHEETS_CLIENT_ID/_SECRET/
     // _REDIRECT_URL). The HTTP seam is always built; the config gates whether the
@@ -510,6 +514,9 @@ async fn main() -> anyhow::Result<()> {
 
     spawn_sheets_sync(&state);
 
+    if let Some(cfg) = oidc_retry {
+        spawn_oidc_init_retry(state.clone(), cfg);
+    }
     spawn_session_gc(&state);
 
     spawn_analytics_purge(&state, multi_tenant);
@@ -707,11 +714,43 @@ fn spawn_sheets_sync(state: &std::sync::Arc<AppState>) {
     }
 }
 
+/// First delay between OIDC init retries; doubles up to `OIDC_RETRY_MAX_SECS`.
+const OIDC_RETRY_FIRST_SECS: u64 = 5;
+/// Ceiling for the OIDC init retry delay.
+const OIDC_RETRY_MAX_SECS: u64 = 300;
+
+/// Retries OIDC discovery + JWKS until it succeeds, then enables login by
+/// filling `state.oidc`. Runs only when the startup attempt failed.
+fn spawn_oidc_init_retry(state: std::sync::Arc<AppState>, cfg: quark::oidc::OidcConfig) {
+    tokio::spawn(async move {
+        let mut delay = OIDC_RETRY_FIRST_SECS;
+        let mut attempt: u32 = 1;
+        loop {
+            tokio::time::sleep(std::time::Duration::from_secs(delay)).await;
+            attempt += 1;
+            match quark::oidc::OidcRuntime::init(cfg.clone()).await {
+                Ok(rt) => {
+                    let issuer = rt.config.issuer.clone();
+                    if state.oidc.set(Arc::new(rt)).is_ok() {
+                        tracing::info!(issuer = %issuer, attempt, "oidc login enabled after retry");
+                    }
+                    return;
+                }
+                Err(e) => {
+                    delay = (delay * 2).min(OIDC_RETRY_MAX_SECS);
+                    tracing::warn!(error = %e, attempt, next_retry_secs = delay, "OIDC init retry failed");
+                }
+            }
+        }
+    });
+}
+
 /// Spawns the hourly garbage collection of expired OIDC login sessions.
-/// No-op when OIDC is off, since there are no sessions to collect.
+/// No-op when OIDC is not configured, since there are no sessions to collect.
 fn spawn_session_gc(state: &std::sync::Arc<AppState>) {
-    // Garbage-collect expired OIDC login sessions hourly (only when OIDC is on).
-    if state.oidc.is_some() {
+    // Garbage-collect expired OIDC login sessions hourly. Keyed on configuration,
+    // not on a live runtime, so a login enabled by a later retry is covered too.
+    if state.oidc_configured {
         let store = state.store.clone();
         tokio::spawn(async move {
             let mut ticker =

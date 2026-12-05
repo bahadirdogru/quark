@@ -78,7 +78,7 @@ pub(crate) async fn oidc_login(
             }
         }
         None => {
-            let Some(oidc) = st.oidc.as_ref() else {
+            let Some(oidc) = st.oidc.get() else {
                 return (StatusCode::NOT_FOUND, "oidc not configured").into_response();
             };
             (oidc.clone(), None)
@@ -148,7 +148,7 @@ pub(crate) async fn oidc_callback(
     let login = cookie_value(&headers, LOGIN_COOKIE)
         .and_then(|c| crate::oidc::verify_login_state(st.signing_key.expose_secret(), c));
     let tenant_from_cookie = login.as_ref().and_then(|(_, _, _, t)| *t);
-    if tenant_from_cookie.is_none() && (st.oidc.is_none() || !st.oidc_configured) {
+    if tenant_from_cookie.is_none() && (st.oidc.get().is_none() || !st.oidc_configured) {
         return (StatusCode::NOT_FOUND, "oidc not configured").into_response();
     }
 
@@ -198,7 +198,7 @@ pub(crate) async fn oidc_callback(
             Err(_) => return StatusCode::SERVICE_UNAVAILABLE.into_response(),
         },
         None => {
-            let Some(oidc) = st.oidc.as_ref() else {
+            let Some(oidc) = st.oidc.get() else {
                 return (StatusCode::NOT_FOUND, "oidc not configured").into_response();
             };
             (oidc.clone(), None)
@@ -251,7 +251,7 @@ pub(crate) async fn oidc_callback(
                 // global one when the tenant config doesn't override it.
                 cfg.post_login_url
                     .clone()
-                    .or_else(|| st.oidc.as_ref().map(|rt| rt.config.post_login_url.clone()))
+                    .or_else(|| st.oidc.get().map(|rt| rt.config.post_login_url.clone()))
                     .unwrap_or_else(|| "/".to_string()),
             )
         }
@@ -379,7 +379,7 @@ pub(crate) async fn oidc_logout(State(st): State<Arc<AppState>>, headers: Header
     // .uris`), instead of the tenant config's own (usually `/`) value.
     let redirect = st
         .oidc
-        .as_ref()
+        .get()
         .map(|rt| {
             rt.config
                 .post_logout_url
@@ -398,12 +398,10 @@ pub(crate) async fn oidc_logout(State(st): State<Arc<AppState>>, headers: Header
             let iss = crate::oidc::token_issuer(tok);
             let is_global = st
                 .oidc
-                .as_ref()
+                .get()
                 .is_some_and(|rt| Some(rt.config.issuer.as_str()) == iss.as_deref());
             if is_global {
-                st.oidc
-                    .as_ref()
-                    .and_then(|rt| rt.logout_url(tok, &redirect))
+                st.oidc.get().and_then(|rt| rt.logout_url(tok, &redirect))
             } else if sess_tenant != crate::tenant::DEFAULT_TENANT {
                 // Per-tenant sign-in: the tenant's own realm issued the token.
                 match tenant_idp::runtime_for_tenant(&st, sess_tenant).await {
@@ -431,14 +429,11 @@ pub(crate) async fn oidc_logout(State(st): State<Arc<AppState>>, headers: Header
 /// OIDC is configured, so the panel can render the login button and signed-in
 /// state. Never guarded: it reports `authenticated: false` instead of erroring.
 pub(crate) async fn admin_me(State(st): State<Arc<AppState>>, headers: HeaderMap) -> Response {
-    let oidc_enabled = st.oidc.is_some();
+    let oidc_enabled = st.oidc.get().is_some();
     // The optional custom label for the shared OIDC login button (from
     // `QUARK_OIDC_BUTTON_LABEL`), read off the live runtime's config. Absent
     // when unset so the panel falls back to its i18n label.
-    let oidc_button_label = st
-        .oidc
-        .as_ref()
-        .and_then(|rt| rt.config.button_label.clone());
+    let oidc_button_label = st.oidc.get().and_then(|rt| rt.config.button_label.clone());
     if let Some(raw) = cookie_value(&headers, SESSION_COOKIE) {
         if let Ok(Some(session)) = st.store.get_session_by_hash(&hash_token(raw), now()).await {
             let mut body = serde_json::json!({
